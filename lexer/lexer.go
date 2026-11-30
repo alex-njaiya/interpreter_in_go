@@ -1,26 +1,65 @@
 package lexer
 
+import "github.com/alex-njaiya/interpreter_in_go/token"
+
 type Lexer struct {
-	input        string
-	position     int  // current positon in input(points to current char)
-	readPosition int  // current reading position in input (after current character)
-	currentChar  byte // current character under examination
+	input string
+	position int // current position in input(points to current char)
+	readPosition int // current reading position in input(after current char) allows points to the next char in the input
+	ch byte // current char under examination
 }
 
+
 func New(input string) *Lexer {
-	l := &lexer{input: input}
+	l := &Lexer{
+		input: input,
+	}
 	l.readChar()
+
 	return l
 }
 
-// read the character and advance the position in the input string
+
 func (l *Lexer) readChar() {
-	if l.readPosition >= len(l.input) { // check whether we have reached the end of our input
+	if l.readPosition >= len(l.input) {
 		l.ch = 0
-	} else { // if we haven't reached the end of our input set the current char under examination to the next character
+	} else {
 		l.ch = l.input[l.readPosition]
 	}
 
 	l.position = l.readPosition
 	l.readPosition += 1
+}
+
+func (l *Lexer) NextToken() token.Token {
+	var tok token.Token
+
+	switch l.ch {
+	case '=':
+		tok = newToken(token.ASSIGN, l.ch)
+	case ';':
+		tok = newToken(token.SEMICOLON, l.ch)
+	case '(':
+		tok = newToken(token.LPAREN, l.ch)
+	case ')':
+		tok = newToken(token.RPAREN, l.ch)
+	case '{':
+		tok = newToken(token.LBRACE, l.ch)
+	case '}':
+		tok = newToken(token.RBRACE, l.ch)
+	case ',':
+		tok = newToken(token.COMMA, l.ch)
+	case '+':
+		tok = newToken(token.PLUS, l.ch)
+	case 0:
+		tok.Literal = ""
+		tok.Type = token.EOF
+	}
+
+	l.readChar()
+	return tok
+}
+
+func newToken(tokenType token.TokenType, ch byte) token.Token {
+	return token.Token{Type: tokenType, Literal: string(ch)}
 }

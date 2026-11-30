@@ -1,5 +1,6 @@
 package token
 
+
 type TokenType string
 
 type Token struct {
@@ -7,28 +8,26 @@ type Token struct {
 	Literal string
 }
 
-// define the token types as constants
-
 const (
 	ILLEGAL = "ILLEGAL"
 	EOF     = "EOF"
 
-	//IDENT (Identifiers + literals) -- add, fn, x, y
-	IDENT = "IDENT"
+	// identifiers and literals
+	IDENT = "IDENT" // these are variable names such as foo, bar, x and y
 	INT   = "INT"
 
 	// operators
-	PLUS   = "+"
 	ASSIGN = "="
+	PLUS   = "+"
 
 	// delimeters
 	COMMA     = ","
 	SEMICOLON = ";"
 
-	LEFT_PAREN  = "("
-	RIGHT_PAREN = ")"
-	LEFT_BRACE  = "{"
-	RIGHT_BRACE = "}"
+	LPAREN = "("
+	RPAREN = ")"
+	LBRACE = "{"
+	RBRACE = "}"
 
 	// keywords
 	FUNCTION = "FUNCTION"

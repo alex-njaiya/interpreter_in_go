@@ -1,3 +1,3 @@
-module github.com/alex-njaiya/writing_an_interpreter
+module github.com/alex-njaiya/interpreter_in_go
 
-go 1.27.3
+go 1.27.4

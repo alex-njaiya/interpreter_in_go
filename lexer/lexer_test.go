@@ -1,29 +1,32 @@
-package lexer
+package lexer_test
 
 import (
 	"testing"
 
-	"github.com/alex-njaiya/writing_an_interpreter/token"
+	"github.com/alex-njaiya/interpreter_in_go/token"
+	"github.com/alex-njaiya/interpreter_in_go/lexer"
 )
+
 
 func TestNextToken(t *testing.T) {
 	input := `=+(){},;`
 
 	tests := []struct {
-		expectedType    token.TokenType
+		expectedType token.TokenType
 		expectedLiteral string
 	}{
 		{token.ASSIGN, "="},
 		{token.PLUS, "+"},
-		{token.LEFT_PAREN, "("},
-		{token.RIGHT_PAREN, ")"},
-		{token.LEFT_BRACE, "{"},
-		{token.RIGHT_BRACE, "}"},
+		{token.LPAREN, "("},
+		{token.RPAREN, ")"},
+		{token.LBRACE, "{"},
+		{token.RBRACE, "}"},
 		{token.COMMA, ","},
 		{token.SEMICOLON, ";"},
 	}
 
-	l := New(input)
+	l := lexer.New(input)
+
 	for i, tt := range tests {
 		tok := l.NextToken()
 
@@ -32,8 +35,7 @@ func TestNextToken(t *testing.T) {
 		}
 
 		if tok.Literal != tt.expectedLiteral {
-			t.Fatalf("tests[%d] - literal wrong. expected=%q, got=%q",
-				i, tt.expectedLiteral, tok.Literal)
+			t.Fatalf("tests[%d] - literal wrong. expected=%q, got=%q", i, tt.expectedLiteral, tok.Literal)
 		}
 	}
 }
