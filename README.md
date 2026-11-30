@@ -1,1 +1,1 @@
-Building an interpreter from lexical analysis, parsing to build an abstract syntax tree to evalution
+Learning how to build a simple interpreter in golang from lexical analysis, to parsing and evaluating a simple test programming language called monkey.
