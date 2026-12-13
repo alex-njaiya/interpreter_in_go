@@ -1,31 +1,21 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"log"
 	"os"
+	"os/user"
+
+	"github.com/alex-njaiya/interpreter_in_go/repl"
 )
 
 func main(){
-	file, err := os.Open("monkey.txt")
+	user, err := user.Current()
 
 	if err != nil {
-		log.Fatalf("error opening file: %v", err)
+		panic(err)
 	}
 
-	defer file.Close()
-
-	// create a scanner to read line by line
-	scanner := bufio.NewScanner(file)
-
-	for scanner.Scan() {
-		fmt.Println(scanner.Text())
-	}
-
-	// check for error that occured during scaning
-	if err := scanner.Err(); err != nil {
-		log.Fatal(err)
-	}
-
+	fmt.Printf("Hello %s! This is the moneky programming language!\n", user.Name)
+	fmt.Printf("Feel free to type in commands\n")
+	repl.Start(os.Stdin, os.Stdout)
 }
